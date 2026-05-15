@@ -1,0 +1,37 @@
+{
+  "url": "https://hec.huntress.io/services/collector",
+  "headers": {
+    "Authorization": "Splunk <YOUR_HEC_TOKEN>",
+    "Content-Type": "application/json"
+  },
+  "expand": [
+    "device",
+    "organization",
+    "location",
+    "policy"
+  ],
+  "activities": {
+    "SYSTEM": "*",
+    "SECURITY": "*",
+    "PATCH_MANAGEMENT": "*",
+    "SOFTWARE_PATCH_MANAGEMENT": "*",
+    "ANTIVIRUS": "*",
+    "RDP": "*",
+    "NINJA_BACKUP": [
+      "BACKUP_JOB_FAILED",
+      "BACKUP_RESTORE_STARTED",
+      "BACKUP_RESTORE_COMPLETED",
+      "BACKUP_RESTORE_FAILED",
+      "NAS_ACCESS_FAILED"
+    ],
+    "SPLASHTOP": "*",
+    "TEAMVIEWER": "*",
+    "SCRIPTING": [
+      "SCRIPT_CREATED",
+      "SCRIPT_UPDATED",
+      "SCRIPT_DELETED"
+    ],
+    "DYNAMIC_POLICY": "*",
+    "NINJA_QUICK_CONNECT": "*"
+  }
+}

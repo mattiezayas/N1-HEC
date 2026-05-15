@@ -1,0 +1,20 @@
+{
+  "url": "https://hec.huntress.io/services/collector",
+  "headers": {
+    "Authorization": "Splunk <YOUR_HEC_TOKEN>",
+    "Content-Type": "application/json"
+  },
+  "expand": [
+    "device",
+    "organization",
+    "location",
+    "policy",
+    "userId",
+    "statusCode",
+    "status",
+    "activityResult",
+    "message",
+    "type"
+  ],
+  "activities": "*"
+}

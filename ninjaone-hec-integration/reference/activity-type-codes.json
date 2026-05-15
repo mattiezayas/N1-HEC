@@ -1,0 +1,243 @@
+{
+  "_meta": {
+    "source": "NinjaOne Public API v2.0.9",
+    "reference": "https://app.ninjarmm.com/apidocs-beta/core-resources",
+    "note": "Always verify against official NinjaOne documentation. The API evolves with product updates and new integrations."
+  },
+  "categories": {
+    "SYSTEM": {
+      "description": "Hardware inventory changes, user logins/logouts, OS services, processes, software installs/removals, disk and volume changes, encryption status (BitLocker, FileVault), and TPM events.",
+      "codes": [
+        "HARDWARE_CHANGED",
+        "USER_LOGGED_IN",
+        "USER_LOGGED_OUT",
+        "SERVICE_STARTED",
+        "SERVICE_STOPPED",
+        "SERVICE_CREATED",
+        "SERVICE_DELETED",
+        "PROCESS_STARTED",
+        "PROCESS_STOPPED",
+        "SOFTWARE_INSTALLED",
+        "SOFTWARE_UNINSTALLED",
+        "DISK_CHANGED",
+        "VOLUME_CHANGED",
+        "BITLOCKER_ENABLED",
+        "BITLOCKER_DISABLED",
+        "BITLOCKER_STATUS_CHANGED",
+        "FILEVAULT_ENABLED",
+        "FILEVAULT_DISABLED",
+        "FILEVAULT_STATUS_CHANGED",
+        "TPM_CHANGED",
+        "TPM_ENABLED",
+        "TPM_DISABLED"
+      ]
+    },
+    "SECURITY": {
+      "description": "Credential vault access grants and denials, and suspicious file attachment detection.",
+      "codes": [
+        "CREDENTIAL_VAULT_ACCESS_GRANTED",
+        "CREDENTIAL_VAULT_ACCESS_DENIED",
+        "SUSPICIOUS_ATTACHMENT_DETECTED"
+      ]
+    },
+    "PATCH_MANAGEMENT": {
+      "description": "OS patch scan cycles, patch installs, failures, approvals, rejections, and rollbacks.",
+      "codes": [
+        "PATCH_SCAN_STARTED",
+        "PATCH_SCAN_COMPLETED",
+        "PATCH_SCAN_FAILED",
+        "PATCH_INSTALL_STARTED",
+        "PATCH_INSTALL_COMPLETED",
+        "PATCH_INSTALL_FAILED",
+        "PATCH_APPROVED",
+        "PATCH_REJECTED",
+        "PATCH_ROLLBACK_STARTED",
+        "PATCH_ROLLBACK_COMPLETED",
+        "PATCH_ROLLBACK_FAILED"
+      ]
+    },
+    "SOFTWARE_PATCH_MANAGEMENT": {
+      "description": "Third-party software patch scan cycles, installs, failures, approvals, and rejections.",
+      "codes": [
+        "SOFTWARE_PATCH_SCAN_STARTED",
+        "SOFTWARE_PATCH_SCAN_COMPLETED",
+        "SOFTWARE_PATCH_SCAN_FAILED",
+        "SOFTWARE_PATCH_INSTALL_STARTED",
+        "SOFTWARE_PATCH_INSTALL_COMPLETED",
+        "SOFTWARE_PATCH_INSTALL_FAILED",
+        "SOFTWARE_PATCH_APPROVED",
+        "SOFTWARE_PATCH_REJECTED"
+      ]
+    },
+    "ANTIVIRUS": {
+      "description": "Events from NinjaOne-integrated antivirus products including installation, threat detection, scanning, and quarantine actions.",
+      "supported_products": [
+        "Bitdefender",
+        "Webroot"
+      ],
+      "codes": [
+        "BITDEFENDER_INSTALLED",
+        "BITDEFENDER_UNINSTALLED",
+        "BITDEFENDER_THREAT_DETECTED",
+        "BITDEFENDER_THREAT_BLOCKED",
+        "BITDEFENDER_THREAT_QUARANTINED",
+        "BITDEFENDER_SCAN_STARTED",
+        "BITDEFENDER_SCAN_COMPLETED",
+        "BITDEFENDER_SCAN_FAILED",
+        "BITDEFENDER_UPDATE_COMPLETED",
+        "BITDEFENDER_UPDATE_FAILED",
+        "WEBROOT_INSTALLED",
+        "WEBROOT_UNINSTALLED",
+        "WEBROOT_THREAT_DETECTED",
+        "WEBROOT_THREAT_BLOCKED",
+        "WEBROOT_THREAT_QUARANTINED",
+        "WEBROOT_SCAN_STARTED",
+        "WEBROOT_SCAN_COMPLETED",
+        "WEBROOT_SCAN_FAILED"
+      ],
+      "wildcard_patterns": [
+        "BITDEFENDER_*",
+        "WEBROOT_*"
+      ]
+    },
+    "RDP": {
+      "description": "Remote Desktop connection initiation, establishment, termination, and auto-provisioning.",
+      "codes": [
+        "RDP_SESSION_INITIATED",
+        "RDP_SESSION_ESTABLISHED",
+        "RDP_SESSION_TERMINATED",
+        "RDP_AUTO_PROVISIONED"
+      ]
+    },
+    "NINJA_BACKUP": {
+      "description": "Backup job lifecycle events, restore operations, and NAS access failures.",
+      "codes": [
+        "BACKUP_JOB_STARTED",
+        "BACKUP_JOB_COMPLETED",
+        "BACKUP_JOB_FAILED",
+        "BACKUP_JOB_CANCELLED",
+        "BACKUP_RESTORE_STARTED",
+        "BACKUP_RESTORE_COMPLETED",
+        "BACKUP_RESTORE_FAILED",
+        "NAS_ACCESS_FAILED"
+      ],
+      "recommended_subset": [
+        "BACKUP_JOB_FAILED",
+        "BACKUP_RESTORE_STARTED",
+        "BACKUP_RESTORE_COMPLETED",
+        "BACKUP_RESTORE_FAILED",
+        "NAS_ACCESS_FAILED"
+      ],
+      "note": "The recommended config scopes NINJA_BACKUP to failures and restore operations only, to reduce noise from routine job lifecycle events."
+    },
+    "SPLASHTOP": {
+      "description": "Splashtop remote session initiation, establishment, and termination.",
+      "codes": [
+        "SPLASHTOP_SESSION_INITIATED",
+        "SPLASHTOP_SESSION_ESTABLISHED",
+        "SPLASHTOP_SESSION_TERMINATED"
+      ]
+    },
+    "TEAMVIEWER": {
+      "description": "TeamViewer installation, session lifecycle, password changes, and configuration events.",
+      "codes": [
+        "TEAMVIEWER_INSTALLED",
+        "TEAMVIEWER_UNINSTALLED",
+        "TEAMVIEWER_SESSION_STARTED",
+        "TEAMVIEWER_SESSION_ENDED",
+        "TEAMVIEWER_PASSWORD_CHANGED",
+        "TEAMVIEWER_CONFIG_CHANGED"
+      ]
+    },
+    "SCRIPTING": {
+      "description": "Script library changes — creation, modification, and deletion of scripts in NinjaOne.",
+      "codes": [
+        "SCRIPT_CREATED",
+        "SCRIPT_UPDATED",
+        "SCRIPT_DELETED"
+      ]
+    },
+    "DYNAMIC_POLICY": {
+      "description": "Policy and node role lifecycle — creation, updates, and deletion of dynamic policies and role assignments.",
+      "codes": [
+        "POLICY_CREATED",
+        "POLICY_UPDATED",
+        "POLICY_DELETED",
+        "NODE_ROLE_ASSIGNED",
+        "NODE_ROLE_UPDATED",
+        "NODE_ROLE_REMOVED"
+      ]
+    },
+    "NINJA_QUICK_CONNECT": {
+      "description": "NinjaOne Quick Connect remote session and invitation events.",
+      "codes": [
+        "QUICK_CONNECT_SESSION_INITIATED",
+        "QUICK_CONNECT_SESSION_ESTABLISHED",
+        "QUICK_CONNECT_SESSION_TERMINATED",
+        "QUICK_CONNECT_INVITATION_CREATED",
+        "QUICK_CONNECT_INVITATION_EXPIRED"
+      ]
+    },
+    "IDENTITY_AND_ACCESS": {
+      "description": "Identity and access management events covering app users, end users, node lifecycle, roles, and OAuth2.",
+      "codes": {
+        "app_users": [
+          "APP_USER_CREATED",
+          "APP_USER_UPDATED",
+          "APP_USER_DELETED",
+          "APP_USER_LOGIN_SUCCESS",
+          "APP_USER_LOGIN_FAILED",
+          "APP_USER_MFA_ENABLED",
+          "APP_USER_MFA_DISABLED",
+          "APP_USER_PASSWORD_CHANGED",
+          "APP_USER_PASSWORD_RESET"
+        ],
+        "end_users": [
+          "END_USER_CREATED",
+          "END_USER_UPDATED",
+          "END_USER_DELETED"
+        ],
+        "node_lifecycle": [
+          "NODE_CREATED",
+          "NODE_UPDATED",
+          "NODE_DELETED",
+          "NODE_APPROVED",
+          "NODE_REJECTED"
+        ],
+        "roles": [
+          "ROLE_CREATED",
+          "ROLE_UPDATED",
+          "ROLE_DELETED",
+          "ROLE_ASSIGNED",
+          "ROLE_REVOKED"
+        ],
+        "oauth2": [
+          "OAUTH2_TOKEN_ISSUED",
+          "OAUTH2_TOKEN_REVOKED",
+          "OAUTH2_APP_AUTHORIZED",
+          "OAUTH2_APP_REVOKED"
+        ]
+      }
+    }
+  },
+  "common_lifecycle_statuses": [
+    "STARTED",
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "PENDING",
+    "IN_PROGRESS"
+  ],
+  "expand_fields": {
+    "device": "Device name, OS, serial number, and identifiers",
+    "organization": "Organization name and ID",
+    "location": "NinjaOne location assignment",
+    "policy": "Applied policy name and details",
+    "userId": "Resolved user identity for the actor of the event",
+    "statusCode": "Numeric status code for the activity result",
+    "status": "Human-readable status label",
+    "activityResult": "Outcome details of the activity",
+    "message": "Optional descriptive message attached to the event",
+    "type": "Activity type classification"
+  }
+}
